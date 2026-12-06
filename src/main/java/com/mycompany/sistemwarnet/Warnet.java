@@ -1,19 +1,34 @@
 package com.mycompany.sistemwarnet;
 
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.io.Serializable;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Scanner;
 
-public class Warnet {
+public class Warnet implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private String namaWarnet;
     private ArrayList<Perangkat> daftarPerangkat;
     private HashMap<String, Pelanggan> dataPelanggan;
     private RuanganWarnet ruangan;
 
+    private static final String FILE_DATA = "data_warnet.ser";
+    private static final String FILE_LOG = "log_aktivitas_warnet.txt";
+
     public Warnet(String namaWarnet) {
         this.namaWarnet = namaWarnet;
         this.daftarPerangkat = new ArrayList<>();
         this.dataPelanggan = new HashMap<>();
-
         this.ruangan = new RuanganWarnet("Ruang Utama", 20);
     }
 
@@ -22,7 +37,7 @@ public class Warnet {
     }
 
     public void setNamaWarnet(String namaWarnet) {
-        if (!namaWarnet.isEmpty()) {
+        if (namaWarnet != null && !namaWarnet.isEmpty()) {
             this.namaWarnet = namaWarnet;
         }
     }
@@ -32,11 +47,15 @@ public class Warnet {
     }
 
     public void tambahPerangkat(Perangkat perangkat) {
-        daftarPerangkat.add(perangkat);
+        if (perangkat != null) {
+            daftarPerangkat.add(perangkat);
+        }
     }
 
     public void tambahPelanggan(Pelanggan pelanggan) {
-        dataPelanggan.put(pelanggan.getIdPelanggan(), pelanggan);
+        if (pelanggan != null) {
+            dataPelanggan.put(pelanggan.getIdPelanggan(), pelanggan);
+        }
     }
 
     public ArrayList<Perangkat> getDaftarPerangkat() {
@@ -47,28 +66,84 @@ public class Warnet {
         return dataPelanggan;
     }
 
-    public Perangkat cariPerangkat(int id)
-            throws PerangkatTidakDitemukanException {
+    // Serialization: menyimpan seluruh objek Warnet beserta daftar perangkat,
+    // pelanggan, dan ruangan ke file biner.
+    public void simpanData() {
+        try (FileOutputStream file = new FileOutputStream(FILE_DATA);
+             ObjectOutputStream output = new ObjectOutputStream(file)) {
+            output.writeObject(this);
+            System.out.println("[SUKSES] Data berhasil disimpan ke " + FILE_DATA + ".");
+        } catch (IOException e) {
+            System.out.println("[ERROR] Gagal menyimpan data: " + e.getMessage());
+        }
+    }
 
+    // Deserialization: membaca objek Warnet dari file biner.
+    public static Warnet muatData() {
+        File file = new File(FILE_DATA);
+        if (!file.exists()) {
+            System.out.println("[INFO] File " + FILE_DATA + " belum ada. Data awal akan dibuat.");
+            return null;
+        }
+
+        try (FileInputStream fileMasuk = new FileInputStream(file);
+             ObjectInputStream input = new ObjectInputStream(fileMasuk)) {
+            Warnet warnet = (Warnet) input.readObject();
+            System.out.println("[SUKSES] Data berhasil dimuat dari " + FILE_DATA + ".");
+            return warnet;
+        } catch (IOException | ClassNotFoundException e) {
+            System.out.println("[ERROR] Gagal memuat data: " + e.getMessage());
+            return null;
+        }
+    }
+
+    // File I/O teks: menambahkan aktivitas ke file log tanpa menghapus isi lama.
+    public static void catatLog(String aktivitas) {
+        String waktu = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss"));
+        try (FileWriter writer = new FileWriter(FILE_LOG, true)) {
+            writer.write("[" + waktu + "] " + aktivitas + System.lineSeparator());
+            System.out.println("[LOG] Aktivitas dicatat ke " + FILE_LOG + ".");
+        } catch (IOException e) {
+            System.out.println("[ERROR] Gagal menulis log: " + e.getMessage());
+        }
+    }
+
+    // Membaca log menggunakan File dan Scanner.
+    public static void bacaLog() {
+        File file = new File(FILE_LOG);
+        System.out.println("\n========== RIWAYAT AKTIVITAS ==========");
+
+        if (!file.exists()) {
+            System.out.println("File log belum tersedia.");
+            return;
+        }
+
+        try (Scanner reader = new Scanner(file)) {
+            if (!reader.hasNextLine()) {
+                System.out.println("File log masih kosong.");
+            }
+            while (reader.hasNextLine()) {
+                System.out.println(reader.nextLine());
+            }
+        } catch (IOException e) {
+            System.out.println("[ERROR] Gagal membaca log: " + e.getMessage());
+        }
+    }
+
+    public Perangkat cariPerangkat(int id) throws PerangkatTidakDitemukanException {
         for (Perangkat perangkat : daftarPerangkat) {
             if (perangkat.getId() == id) {
                 return perangkat;
             }
         }
-
-        throw new PerangkatTidakDitemukanException(
-                "Perangkat dengan ID tersebut tidak ditemukan.");
+        throw new PerangkatTidakDitemukanException("Perangkat dengan ID tersebut tidak ditemukan.");
     }
 
-    public Pelanggan cariPelanggan(String id)
-            throws PerangkatTidakDitemukanException {
-
+    public Pelanggan cariPelanggan(String id) throws PerangkatTidakDitemukanException {
         if (dataPelanggan.containsKey(id)) {
             return dataPelanggan.get(id);
         }
-
-        throw new PerangkatTidakDitemukanException(
-                "Pelanggan dengan ID tersebut tidak ditemukan.");
+        throw new PerangkatTidakDitemukanException("Pelanggan dengan ID tersebut tidak ditemukan.");
     }
 
     public void tampilkanPerangkat() {
@@ -78,7 +153,6 @@ public class Warnet {
         }
 
         System.out.println("\n========== DAFTAR PERANGKAT ==========");
-
         for (int i = 0; i < daftarPerangkat.size(); i++) {
             System.out.println("\nData ke-" + (i + 1));
             System.out.println("--------------------------------------");
@@ -93,7 +167,6 @@ public class Warnet {
         }
 
         System.out.println("\n========== DAFTAR PELANGGAN ==========");
-
         for (Pelanggan pelanggan : dataPelanggan.values()) {
             pelanggan.tampilkanInfo();
             System.out.println("----------------------");

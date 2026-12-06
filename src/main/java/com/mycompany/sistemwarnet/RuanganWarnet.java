@@ -1,6 +1,10 @@
 package com.mycompany.sistemwarnet;
 
-public class RuanganWarnet {
+import java.io.Serializable;
+
+public class RuanganWarnet implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private String namaRuangan;
     private int kapasitas;
 
@@ -14,7 +18,7 @@ public class RuanganWarnet {
     }
 
     public void setNamaRuangan(String namaRuangan) {
-        if (!namaRuangan.isEmpty()) {
+        if (namaRuangan != null && !namaRuangan.isEmpty()) {
             this.namaRuangan = namaRuangan;
         }
     }
