@@ -1,3 +1,6 @@
 [06-12-2026 22:10:35] Program pertama kali dijalankan. Data awal warnet dibuat.
 [06-12-2026 22:12:27] DATA PERANGKAT DITAMBAHKAN | ID: 9 | Nama: PC-007 | Tipe: 1
 [06-12-2026 22:17:16] Program ditutup. Data warnet disimpan.
+[07-12-2026 19:13:30] Petugas login ke aplikasi.
+[07-12-2026 19:15:10] Perangkat ditambahkan melalui GUI: PC-03
+[07-12-2026 19:15:12] Petugas logout dari aplikasi.

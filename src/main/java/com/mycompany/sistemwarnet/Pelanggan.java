@@ -1,10 +1,7 @@
 package com.mycompany.sistemwarnet;
 
-import java.io.Serializable;
-
-public class Pelanggan implements Serializable {
+public class Pelanggan implements java.io.Serializable {
     private static final long serialVersionUID = 1L;
-
     private String idPelanggan;
     private String nama;
 

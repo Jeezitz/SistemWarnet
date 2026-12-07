@@ -1,10 +1,7 @@
 package com.mycompany.sistemwarnet;
 
-import java.io.Serializable;
-
-public abstract class Perangkat implements Serializable {
+public abstract class Perangkat implements java.io.Serializable {
     private static final long serialVersionUID = 1L;
-
     private int id;
     private String namaPerangkat;
     private double hargaPerJam;
@@ -54,8 +51,8 @@ public abstract class Perangkat implements Serializable {
     }
 
     public void setStatus(String status) {
-        if (status != null && (status.equalsIgnoreCase("Tersedia")
-                || status.equalsIgnoreCase("Digunakan"))) {
+        if (status.equalsIgnoreCase("Tersedia")
+                || status.equalsIgnoreCase("Digunakan")) {
             this.status = status;
         }
     }

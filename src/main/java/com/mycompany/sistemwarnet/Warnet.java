@@ -109,26 +109,32 @@ public class Warnet implements Serializable {
     }
 
     // Membaca log menggunakan File dan Scanner.
-    public static void bacaLog() {
+    
+    public static String bacaLog() {
         File file = new File(FILE_LOG);
-        System.out.println("\n========== RIWAYAT AKTIVITAS ==========");
+        StringBuilder hasil = new StringBuilder();
+
+        hasil.append("========== RIWAYAT AKTIVITAS ==========\n");
 
         if (!file.exists()) {
-            System.out.println("File log belum tersedia.");
-            return;
+            return "File log belum tersedia.";
         }
 
         try (Scanner reader = new Scanner(file)) {
             if (!reader.hasNextLine()) {
-                System.out.println("File log masih kosong.");
+                hasil.append("File log masih kosong.");
             }
+
             while (reader.hasNextLine()) {
-                System.out.println(reader.nextLine());
+                hasil.append(reader.nextLine()).append("\n");
             }
         } catch (IOException e) {
-            System.out.println("[ERROR] Gagal membaca log: " + e.getMessage());
+            return "[ERROR] Gagal membaca log: " + e.getMessage();
         }
+
+        return hasil.toString();
     }
+
 
     public Perangkat cariPerangkat(int id) throws PerangkatTidakDitemukanException {
         for (Perangkat perangkat : daftarPerangkat) {
