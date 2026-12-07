@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.mycompany.sistemwarnet.DashboardController"
+            prefWidth="1180" prefHeight="780"
+            style="-fx-background-color: #f1f5f9;">
+    <fx:define>
+        <ToggleGroup fx:id="jenisGroup"/>
+    </fx:define>
+    <top>
+        <VBox spacing="4" style="-fx-background-color: #1e293b;">
+            <padding><Insets top="16" right="20" bottom="16" left="20"/></padding>
+            <Label text="Dashboard Sistem Warnet" style="-fx-font-size: 23px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Label fx:id="lblNamaWarnet" text="Sistem Warnet Gaming" style="-fx-text-fill: #cbd5e1;"/>
+        </VBox>
+    </top>
+    <left>
+        <VBox spacing="10" prefWidth="185" style="-fx-background-color: #0f172a;">
+            <padding><Insets top="18" right="12" bottom="18" left="12"/></padding>
+            <Label text="MENU" style="-fx-text-fill: #facc15; -fx-font-weight: bold;"/>
+            <Button text="Daftar Perangkat" maxWidth="Infinity" onAction="#handleMenuPerangkat"/>
+            <Button text="Data Pelanggan" maxWidth="Infinity" onAction="#handleDataPelanggan"/>
+            <Button text="Informasi Warnet" maxWidth="Infinity" onAction="#handleInfoWarnet"/>
+            <Button text="Riwayat Aktivitas" maxWidth="Infinity" onAction="#handleRiwayatLog"/>
+            <Separator/>
+            <Button text="Ubah Nama Warnet" maxWidth="Infinity" onAction="#handleUbahNama"/>
+            <Button text="Logout" maxWidth="Infinity" onAction="#handleLogout"/>
+        </VBox>
+    </left>
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+            <VBox spacing="12">
+                <padding><Insets top="18" right="20" bottom="18" left="20"/></padding>
+                <Label text="DATA PERANGKAT" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"/>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Cari:"/>
+                    <TextField fx:id="tfCari" promptText="Cari ID, nama, atau jenis perangkat..." HBox.hgrow="ALWAYS"
+                               onKeyReleased="#handleCariKeyReleased" onKeyPressed="#handleCariKeyPressed"/>
+                    <Button text="Filter" onAction="#handleFilterJenis"/>
+                    <Button text="Tampilkan Semua" onAction="#handleRefresh"/>
+                </HBox>
+                <TableView fx:id="tabelPerangkat" prefHeight="225" onMouseClicked="#handleKlikTabel">
+                    <columns>
+                        <TableColumn fx:id="colId" text="ID" prefWidth="48"/>
+                        <TableColumn fx:id="colNama" text="Nama Perangkat" prefWidth="140"/>
+                        <TableColumn fx:id="colJenis" text="Jenis" prefWidth="90"/>
+                        <TableColumn fx:id="colHarga" text="Tarif/Jam" prefWidth="100"/>
+                        <TableColumn fx:id="colStatus" text="Status" prefWidth="100"/>
+                        <TableColumn fx:id="colDetail" text="Spesifikasi" prefWidth="230"/>
+                    </columns>
+                </TableView>
+                <Label text="FORM TAMBAH PERANGKAT" style="-fx-font-size: 17px; -fx-font-weight: bold;"/>
+                <GridPane hgap="12" vgap="9" style="-fx-background-color: white; -fx-background-radius: 10;">
+                    <padding><Insets top="14" right="14" bottom="14" left="14"/></padding>
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="110"/><ColumnConstraints hgrow="ALWAYS"/>
+                        <ColumnConstraints minWidth="105"/><ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label text="Jenis Perangkat" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <HBox spacing="9" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <RadioButton fx:id="rbPC" text="PC" selected="true" toggleGroup="$jenisGroup" onAction="#handleJenisBerubah"/>
+                        <RadioButton fx:id="rbKonsol" text="Konsol" toggleGroup="$jenisGroup" onAction="#handleJenisBerubah"/>
+                        <RadioButton fx:id="rbLaptop" text="Laptop" toggleGroup="$jenisGroup" onAction="#handleJenisBerubah"/>
+                    </HBox>
+                    <Label text="Nama Perangkat" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                    <TextField fx:id="tfNama" promptText="Contoh: PC-06" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+                    <Label text="Tarif per Jam (Rp)" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <TextField fx:id="tfHarga" promptText="Contoh: 5000" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                    <Label text="Status" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                    <ComboBox fx:id="cbStatus" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+                    <Label text="Spesifikasi 1" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <TextField fx:id="tfDetailSatu" promptText="Processor / jenis konsol" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                    <Label text="Spesifikasi 2" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+                    <TextField fx:id="tfDetailDua" promptText="GPU / layar / jumlah controller" GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+                    <Label text="Tanggal Input" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                    <DatePicker fx:id="dpTanggal" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                    <Label text="Catatan" GridPane.columnIndex="2" GridPane.rowIndex="3"/>
+                    <TextArea fx:id="taCatatan" promptText="Catatan tambahan (opsional)" prefRowCount="2" wrapText="true" GridPane.columnIndex="3" GridPane.rowIndex="3"/>
+                    <CheckBox fx:id="chkKonfirmasi" text="Saya memastikan data perangkat sudah benar" GridPane.columnIndex="0" GridPane.rowIndex="4" GridPane.columnSpan="4"/>
+                </GridPane>
+                <Label fx:id="lblStatus" text="Form siap digunakan." wrapText="true" style="-fx-text-fill: #475569;"/>
+                <HBox spacing="9">
+                    <Button text="Tambah Perangkat" onAction="#handleTambahPerangkat" style="-fx-background-color: #eab308; -fx-font-weight: bold;"/>
+                    <Button text="Simpan Data" onAction="#handleSimpanData"/>
+                    <Button text="Hapus Pilihan" onAction="#handleHapusPerangkat"/>
+                    <Button text="Bersihkan Form" onAction="#handleBersihkanForm"/>
+                </HBox>
+                <TitledPane text="Ringkasan Perangkat" expanded="false">
+                    <content><ListView fx:id="lvRingkasan" prefHeight="110"/></content>
+                </TitledPane>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

@@ -4,3 +4,11 @@
 [07-12-2026 19:13:30] Petugas login ke aplikasi.
 [07-12-2026 19:15:10] Perangkat ditambahkan melalui GUI: PC-03
 [07-12-2026 19:15:12] Petugas logout dari aplikasi.
+[07-12-2026 19:33:22] Petugas login ke aplikasi.
+[07-12-2026 19:37:40] Petugas login ke aplikasi.
+[07-12-2026 20:23:44] Petugas logout dari aplikasi.
+[07-12-2026 22:29:57] Petugas berhasil login.
+[07-12-2026 22:31:22] Perangkat ditambahkan: PC-04 | Jenis: PC | Tanggal: 2026-12-07 | Catatan: PC Server/AI
+[07-12-2026 22:31:34] Nama warnet diubah menjadi: Sistem Warnet Gaming
+[07-12-2026 22:31:44] Petugas logout dari aplikasi.
+[07-12-2026 22:31:47] Aplikasi ditutup.
