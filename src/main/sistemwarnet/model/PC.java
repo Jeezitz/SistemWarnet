@@ -1,4 +1,4 @@
-package com.mycompany.sistemwarnet;
+package com.mycompany.sistemwarnet.model;
 
 public class PC extends Perangkat implements DapatDisewa, DapatDiberiRating {
     private String processor;

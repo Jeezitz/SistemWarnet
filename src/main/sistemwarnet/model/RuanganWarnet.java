@@ -1,4 +1,4 @@
-package com.mycompany.sistemwarnet;
+package com.mycompany.sistemwarnet.model;
 
 public class RuanganWarnet implements java.io.Serializable {
     private static final long serialVersionUID = 1L;

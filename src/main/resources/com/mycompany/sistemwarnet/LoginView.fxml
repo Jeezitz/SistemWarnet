@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.mycompany.sistemwarnet.controller.LoginController"
+           prefWidth="1000" prefHeight="700" style="-fx-background-color: linear-gradient(to bottom right, #0f172a, #334155);">
+    <VBox alignment="CENTER" spacing="12" maxWidth="390" style="-fx-background-color: #1e293b; -fx-background-radius: 18;">
+        <padding><Insets top="35" right="35" bottom="35" left="35"/></padding>
+        <Label text="WARNET" style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #f5c542;"/>
+        <Label text="Sistem Pengelolaan Warnet Gaming" style="-fx-font-size: 14px; -fx-text-fill: #cbd5e1;"/>
+        <TextField fx:id="tfUsername" promptText="Username petugas" maxWidth="300"/>
+        <PasswordField fx:id="pfPassword" promptText="Password" maxWidth="300" onKeyPressed="#handleEnter"/>
+        <Button text="Masuk" onAction="#handleLogin" maxWidth="300" style="-fx-background-color: #eab308; -fx-font-weight: bold; -fx-background-radius: 8;"/>
+        <Label fx:id="lblPesan" text="Masuk menggunakan akun petugas." style="-fx-text-fill: #cbd5e1;"/>
+    </VBox>
+</StackPane>

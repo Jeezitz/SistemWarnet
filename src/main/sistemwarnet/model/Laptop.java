@@ -1,4 +1,4 @@
-package com.mycompany.sistemwarnet;
+package com.mycompany.sistemwarnet.model;
 
 public class Laptop extends Perangkat implements DapatDiberiRating {
     private String processor;

@@ -4,7 +4,7 @@
 <?import javafx.scene.layout.*?>
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.mycompany.sistemwarnet.DashboardController"
+            fx:controller="com.mycompany.sistemwarnet.controller.DashboardController"
             prefWidth="1180" prefHeight="780"
             style="-fx-background-color: #f1f5f9;">
     <fx:define>

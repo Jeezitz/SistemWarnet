@@ -1,4 +1,4 @@
-package com.mycompany.sistemwarnet;
+package com.mycompany.sistemwarnet.view;
 
 import java.util.List;
 import java.util.Optional;

@@ -1,4 +1,4 @@
-package com.mycompany.sistemwarnet;
+package com.mycompany.sistemwarnet.model;
 
 public class PerangkatTidakDitemukanException extends Exception {
 

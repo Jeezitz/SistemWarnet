@@ -1,4 +1,4 @@
-package com.mycompany.sistemwarnet;
+package com.mycompany.sistemwarnet.model;
 
 import java.util.InputMismatchException;
 import java.util.Scanner;

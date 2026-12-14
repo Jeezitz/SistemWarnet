@@ -1,5 +1,7 @@
-package com.mycompany.sistemwarnet;
+package com.mycompany.sistemwarnet.controller;
 
+import com.mycompany.sistemwarnet.model.*;
+import com.mycompany.sistemwarnet.view.DialogHelper;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -271,7 +273,7 @@ public class DashboardController {
         Perangkat p = tabelPerangkat.getSelectionModel().getSelectedItem();
         if (p == null) { DialogHelper.peringatan("Belum Memilih Data", "Pilih satu perangkat pada tabel."); return; }
         if (DialogHelper.konfirmasi("Konfirmasi Hapus", "Hapus perangkat " + p.getNamaPerangkat() + "?")) {
-            warnet.getDaftarPerangkat().remove(p);
+            warnet.hapusPerangkat(p.getId());
             Warnet.catatLog("Perangkat dihapus: " + p.getNamaPerangkat());
             refreshTable();
             DialogHelper.informasi("Berhasil", "Perangkat berhasil dihapus dari daftar.");

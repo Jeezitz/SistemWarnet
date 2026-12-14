@@ -12,3 +12,7 @@
 [07-12-2026 22:31:34] Nama warnet diubah menjadi: Sistem Warnet Gaming
 [07-12-2026 22:31:44] Petugas logout dari aplikasi.
 [07-12-2026 22:31:47] Aplikasi ditutup.
+[07-12-2026 22:59:53] Petugas berhasil login.
+[07-12-2026 23:03:55] Perangkat ditambahkan: PC-05 | Jenis: PC | Tanggal: 2026-12-07 | Catatan: -
+[14-12-2026 22:56:57] Aplikasi dibuka dan data awal dibuat.
+[14-12-2026 23:02:28] Petugas berhasil login.

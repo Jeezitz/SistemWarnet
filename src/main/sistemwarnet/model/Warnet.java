@@ -1,4 +1,4 @@
-package com.mycompany.sistemwarnet;
+package com.mycompany.sistemwarnet.model;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -11,6 +11,9 @@ import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
 import java.util.HashMap;
 import java.util.Scanner;
 
@@ -58,12 +61,17 @@ public class Warnet implements Serializable {
         }
     }
 
-    public ArrayList<Perangkat> getDaftarPerangkat() {
-        return daftarPerangkat;
+    public List<Perangkat> getDaftarPerangkat() {
+        return Collections.unmodifiableList(daftarPerangkat);
     }
 
-    public HashMap<String, Pelanggan> getDataPelanggan() {
-        return dataPelanggan;
+    /** Menghapus perangkat berdasarkan ID. */
+    public boolean hapusPerangkat(int id) {
+        return daftarPerangkat.removeIf(perangkat -> perangkat.getId() == id);
+    }
+
+    public Map<String, Pelanggan> getDataPelanggan() {
+        return Collections.unmodifiableMap(dataPelanggan);
     }
 
     // Serialization: menyimpan seluruh objek Warnet beserta daftar perangkat,
